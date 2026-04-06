@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Cheatsheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f6f4ef;
+  --paper: #fffffe;
+  --ink: #1a1917;
+  --muted: #7a7870;
+  --border: #e2ddd6;
+
+  /* Subject colors */
+  --purple: #5b4fcf;   --purple-bg: #f0eeff; --purple-border: #c5bef7;
+  --teal:   #0f7d62;   --teal-bg:   #e8f7f2; --teal-border:   #7ecfb8;
+  --amber:  #b85c00;   --amber-bg:  #fff4e6; --amber-border:  #f5c07a;
+  --coral:  #c0340d;   --coral-bg:  #fff0ec; --coral-border:  #f5a48a;
+  --slate:  #3a5a7c;   --slate-bg:  #edf4fb; --slate-border:  #93bfdf;
+  --forest: #2d6a3f;   --forest-bg: #edf7f0; --forest-border: #7ecf96;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--ink);
+  color: #fff;
+  padding: 1.4rem 2rem 1.2rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.header-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 2rem;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.header-title span { color: #c5bef7; }
+
+.header-meta {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  text-align: right;
+  line-height: 1.8;
+  font-family: 'Geist Mono', monospace;
+}
+
+/* ── SUBJECT TABS ── */
+.tab-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--ink);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex-shrink: 0;
+  padding: 0.7rem 1.1rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  user-select: none;
+  white-space: nowrap;
+}
+.tab:hover { color: rgba(255,255,255,0.75); }
+.tab.active { color: #fff; }
+.tab[data-subject="basic"].active    { border-color: #8b7fe8; }
+.tab[data-subject="counsel"].active  { border-color: #3fcfaa; }
+.tab[data-subject="research"].active { border-color: #f5c07a; }
+.tab[data-subject="ethics"].active   { border-color: #f5a48a; }
+.tab[data-subject="aptitude"].active { border-color: #93bfdf; }
+.tab[data-subject="gk"].active       { border-color: #7ecf96; }
+
+/* ── MAIN LAYOUT ── */
+.content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 3rem;
+}
+
+/* ── SECTION (one per subject) ── */
+.section { display: none; }
+.section.active {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; } }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1.5px solid var(--border);
+}
+
+.section-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.section-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.section-tip {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+  font-family: 'Geist Mono', monospace;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+/* ── GRID ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 10px;
+}
+
+.grid-wide { grid-template-columns: 1fr; }
+
+/* ── CARD ── */
+.card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 10px 10px 0 0;
+}
+
+.card-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  margin-top: 2px;
+  font-family: 'Geist Mono', monospace;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+/* ── TABLE ── */
+.cs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.cs-table th {
+  text-align: left;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border);
+  font-family: 'Geist Mono', monospace;
+}
+.cs-table td {
+  padding: 5px 6px;
+  border-bottom: 1px solid #f0ece6;
+  vertical-align: top;
+  line-height: 1.45;
+}
+.cs-table tr:last-child td { border-bottom: none; }
+.cs-table td:first-child { font-weight: 500; white-space: nowrap; padding-right: 10px; }
+
+/* ── PILL GRID ── */
+.pill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pill {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ── LIST ── */
+.cs-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cs-list li {
+  font-size: 12px;
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.45;
+}
+.cs-list li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+.cs-list li strong { font-weight: 600; }
+
+/* ── FORMULA BOX ── */
+.formula {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11.5px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-top: 6px;
+  color: var(--ink);
+}
+
+/* ── HIGHLIGHT ROW ── */
+.highlight {
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+/* ── COLOR HELPERS ── */
+.c-purple { color: var(--purple); }
+.c-teal   { color: var(--teal);   }
+.c-amber  { color: var(--amber);  }
+.c-coral  { color: var(--coral);  }
+.c-slate  { color: var(--slate);  }
+.c-forest { color: var(--forest); }
+
+.bg-purple { background: var(--purple-bg); border-color: var(--purple-border); }
+.bg-teal   { background: var(--teal-bg);   border-color: var(--teal-border);   }
+.bg-amber  { background: var(--amber-bg);  border-color: var(--amber-border);  }
+.bg-coral  { background: var(--coral-bg);  border-color: var(--coral-border);  }
+.bg-slate  { background: var(--slate-bg);  border-color: var(--slate-border);  }
+.bg-forest { background: var(--forest-bg); border-color: var(--forest-border); }
+
+.pill-purple { background: var(--purple-bg); border: 1px solid var(--purple-border); color: var(--purple); }
+.pill-teal   { background: var(--teal-bg);   border: 1px solid var(--teal-border);   color: var(--teal);   }
+.pill-amber  { background: var(--amber-bg);  border: 1px solid var(--amber-border);  color: var(--amber);  }
+.pill-coral  { background: var(--coral-bg);  border: 1px solid var(--coral-border);  color: var(--coral);  }
+.pill-slate  { background: var(--slate-bg);  border: 1px solid var(--slate-border);  color: var(--slate);  }
+.pill-forest { background: var(--forest-bg); border: 1px solid var(--forest-border); color: var(--forest); }
+.pill-dark   { background: var(--ink);       border: 1px solid var(--ink);           color: #fff;          }
+
+/* ── TIMER ── */
+.timer-bar {
+  position: fixed;
+  bottom: 1.2rem;
+  right: 1.5rem;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 200;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+}
+.timer-label { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+.timer-val { font-size: 18px; font-weight: 500; letter-spacing: 0.05em; color: #c5bef7; }
+.timer-btn {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+}
+.timer-btn:hover { background: rgba(255,255,255,0.18); }
+
+/* ── PROGRESS DOTS ── */
+.progress-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-left: auto;
+  padding-right: 1rem;
+}
+.pdot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.pdot.done { background: rgba(255,255,255,0.7); }
+
+/* ── SPLIT CARD ── */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:4px;font-family:'Geist Mono',monospace;">Psychology Exam</div>
+    <div class="header-title">Last-Hour <span>Cheatsheet</span></div>
+  </div>
+  <div class="header-meta">
+    6 subjects · all key facts<br>
+    read slowly, trust your prep
+  </div>
+</div>
+
+<div class="tab-bar">
+  <div class="tab active" data-subject="basic"    onclick="show('basic',this)">🧠 Basic Psy</div>
+  <div class="tab"        data-subject="counsel"  onclick="show('counsel',this)">💬 Counselling</div>
+  <div class="tab"        data-subject="research" onclick="show('research',this)">📊 Research</div>
+  <div class="tab"        data-subject="ethics"   onclick="show('ethics',this)">⚖️ Ethics</div>
+  <div class="tab"        data-subject="aptitude" onclick="show('aptitude',this)">🔢 Aptitude</div>
+  <div class="tab"        data-subject="gk"       onclick="show('gk',this)">🌐 GK</div>
+  <div class="progress-dots">
+    <div class="pdot" id="pd-basic"    title="Basic Psy"   onclick="show('basic',document.querySelector('[data-subject=basic]'))"></div>
+    <div class="pdot" id="pd-counsel"  title="Counselling" onclick="show('counsel',document.querySelector('[data-subject=counsel]'))"></div>
+    <div class="pdot" id="pd-research" title="Research"    onclick="show('research',document.querySelector('[data-subject=research]'))"></div>
+    <div class="pdot" id="pd-ethics"   title="Ethics"      onclick="show('ethics',document.querySelector('[data-subject=ethics]'))"></div>
+    <div class="pdot" id="pd-aptitude" title="Aptitude"    onclick="show('aptitude',document.querySelector('[data-subject=aptitude]'))"></div>
+    <div class="pdot" id="pd-gk"       title="GK"          onclick="show('gk',document.querySelector('[data-subject=gk]'))"></div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════════════════════════
+     1. BASIC PSYCHOLOGY
+══════════════════════════════════════ -->
+<div class="section active" id="sec-basic">
+  <div class="section-header">
+    <div class="section-dot" style="background:var(--purple)"></div>
+    <div class="section-name c-purple">Basic Psychology</div>
+    <div class="section-tip">~10 min read</div>
+  </div>
+
+  <div class="grid">
+
+    <!-- Schools -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--purple)"></div>
+      <div class="card-label c-purple">Schools of Thought</div>
+      <table class="cs-table">
+        <tr><th>School</th><th>Key Idea · Key Figure</th></tr>
+        <tr><td>Structuralism</td><td>Elements of consciousness via introspection · Wundt, Titchener</td></tr>
+        <tr><td>Functionalism</td><td>Purpose of mental processes · William James</td></tr>
+        <tr><td>Behaviourism</td><td>Observable behaviour only · Watson, Skinner</td></tr>
+        <tr><td>Gestalt</td><td>"Whole > sum of parts" · Wertheimer, Köhler</td></tr>
+        <tr><td>Psychoanalysis</td><td>Unconscious drives · Freud</td></tr>
+        <tr><td>Humanistic</td><td>Self-actualisation, free will · Maslow, Rogers</td></tr>
+        <tr><td>Cognitive</td><td>Mental processes, information processing · Piaget, Beck</td></tr>
+      </table>
+    </div>
+
+    <!-- Biological Basis -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--purple)"></div>
+      <div class="card-label c-purple">Biological Basis of Behaviour</div>
+      <ul class="cs-list">
+        <li><strong>Neuron:</strong> dendrites (receive) → soma → axon → terminal buttons (send)</li>
+        <li><strong>Synapse:</strong> gap between neurons; neurotransmitters cross it</li>
+        <li><strong>Key NTs:</strong> Dopamine (reward/movement), Serotonin (mood), GABA (inhibition), Acetylcholine (memory/muscle)</li>
+        <li><strong>CNS:</strong> brain + spinal cord · <strong>PNS:</strong> somatic + autonomic</li>
+        <li><strong>ANS:</strong> Sympathetic (fight-or-flight) vs Parasympathetic (rest-digest)</li>
+        <li><strong>Limbic system:</strong> emotion & memory (amygdala, hippocampus)</li>
+        <li><strong>Cerebral cortex lobes:</strong> Frontal (exec. function), Parietal (touch/space), Temporal (hearing/language), Occipital (vision)</li>
+      </ul>
+    </div>
+
+    <!-- Learning & Conditioning -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--purple)"></div>
+      <div class="card-label c-purple">Learning & Conditioning</div>
+      <table class="cs-table">
+        <tr><th>Type</th><th>Key Points</th></tr>
+        <tr><td>Classical (Pavlov)</td><td>NS + UCS → UCR → CS → CR. Extinction, generalisation, discrimination</td></tr>
+        <tr><td>Operant (Skinner)</td><td>Reinforcement (+ / −) increases behaviour; Punishment decreases it</td></tr>
+        <tr><td>Schedules</td><td>Fixed ratio (FR) = most resistant to extinction. Variable ratio (VR) = slot machine effect</td></tr>
+        <tr><td>Observational</td><td>Bandura — attention, retention, reproduction, motivation (ARRM)</td></tr>
+        <tr><td>Insight</td><td>Köhler — sudden "aha!" solution without trial-and-error</td></tr>
+      </table>
+    </div>
+
+    <!-- Intelligence & Personality -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--purple)"></div>
+      <div class="card-label c-purple">Intelligence & Personality</div>
+      <ul class="cs-list">
+        <li><strong>Spearman's g:</strong> general intelligence factor (two-factor theory)</li>
+        <li><strong>Gardner's MI:</strong> 8 intelligences — linguistic, logical, spatial, musical, bodily, interpersonal, intrapersonal, naturalist</li>
+        <li><strong>Sternberg's Triarchic:</strong> Analytical + Creative + Practical</li>
+        <li><strong>IQ formula:</strong> MA/CA × 100 (Binet)</li>
+        <li><strong>Big Five (OCEAN):</strong> Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism</li>
+        <li><strong>Freud's structure:</strong> Id (pleasure) · Ego (reality) · Superego (moral)</li>
+        <li><strong>Defence mechanisms:</strong> Repression, Projection, Rationalisation, Displacement, Sublimation, Regression</li>
+      </ul>
+    </div>
+
+    <!-- Psychological Testing -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--purple)"></div>
+      <div class="card-label c-purple">Psychological Testing</div>
+      <table class="cs-table">
+        <tr><th>Test</th><th>What it measures</th></tr>
+        <tr><td>16PF (Cattell)</td><td>16 personality factors; source traits</td></tr>
+        <tr><td>WAIS/WISC</td><td>Wechsler adult/child intelligence — verbal + performance IQ</td></tr>
+        <tr><td>Rorschach</td><td>Projective — inkblot responses reveal unconscious</td></tr>
+        <tr><td>TAT</td><td>Projective — story-telling to ambiguous pictures</td></tr>
+        <tr><td>MMPI</td><td>Psychopathology & personality — 10 clinical scales</td></tr>
+        <tr><td>Binet-Simon</td><td>First IQ test; mental age concept</td></tr>
+      </table>
+      <div class="highlight bg-purple" style="margin-top:8px;border:1px solid var(--purple-border)">
+        <strong class="c-purple">Reliability</strong> = consistency · <strong class="c-purple">Validity</strong> = measures what it claims · <strong class="c-purple">Standardisation</strong> = uniform conditions + norms
+      </div>
+    </div>
+
+    <!-- Development & Perception -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--purple)"></div>
+      <div class="card-label c-purple">Development · Emotion · Perception</div>
+      <ul class="cs-list">
+        <li><strong>Piaget's stages:</strong> Sensorimotor (0–2) → Preoperational (2–7) → Concrete (7–11) → Formal (11+)</li>
+        <li><strong>Erikson's 8 stages:</strong> Trust vs Mistrust → … → Ego Integrity vs Despair</li>
+        <li><strong>Vygotsky ZPD:</strong> what learner can do with help vs alone</li>
+        <li><strong>Emotions (James-Lange):</strong> stimulus → body reaction → emotion felt</li>
+        <li><strong>Cannon-Bard:</strong> body reaction & emotion occur simultaneously</li>
+        <li><strong>Schachter-Singer:</strong> arousal + cognitive label = emotion</li>
+        <li><strong>Perception:</strong> Gestalt laws — figure-ground, proximity, similarity, continuity, closure</li>
+        <li><strong>Stress (Selye's GAS):</strong> Alarm → Resistance → Exhaustion</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     2. COUNSELLING PSYCHOLOGY
+══════════════════════════════════════ -->
+<div class="section" id="sec-counsel">
+  <div class="section-header">
+    <div class="section-dot" style="background:var(--teal)"></div>
+    <div class="section-name c-teal">Counselling Psychology</div>
+    <div class="section-tip">30 marks · read carefully</div>
+  </div>
+
+  <div class="grid">
+
+    <!-- Approaches -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--teal)"></div>
+      <div class="card-label c-teal">Major Counselling Approaches</div>
+      <table class="cs-table">
+        <tr><th>Approach</th><th>Core Idea · Key Technique</th></tr>
+        <tr><td>Psychoanalytic</td><td>Unconscious conflicts → free association, dream analysis, transference</td></tr>
+        <tr><td>Person-Centred</td><td>Rogers — empathy, UPR, congruence; non-directive</td></tr>
+        <tr><td>CBT</td><td>Beck — cognitive triad; thought records, behavioural activation</td></tr>
+        <tr><td>REBT</td><td>Ellis — ABC model; irrational beliefs → disputation</td></tr>
+        <tr><td>Gestalt</td><td>Here-and-now awareness · "empty chair" technique</td></tr>
+        <tr><td>Existential</td><td>Meaning, death, freedom, isolation (Yalom's 4 givens)</td></tr>
+        <tr><td>Solution-Focused</td><td>de Shazer — future orientation, miracle question, scaling</td></tr>
+        <tr><td>Narrative</td><td>White & Epston — externalising problems, re-authoring</td></tr>
+      </table>
+    </div>
+
+    <!-- Therapeutic Relationship -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--teal)"></div>
+      <div class="card-label c-teal">Therapeutic Relationship & Core Skills</div>
+      <ul class="cs-list">
+        <li><strong>Working Alliance (Bordin):</strong> Goals + Tasks + Bond</li>
+        <li><strong>Empathy:</strong> understanding client's inner world (not sympathy)</li>
+        <li><strong>UPR:</strong> Unconditional Positive Regard — accept without judgement</li>
+        <li><strong>Congruence:</strong> therapist is genuine, authentic, not playing a role</li>
+        <li><strong>Active listening:</strong> SOLER — Squarely face, Open posture, Lean, Eye contact, Relaxed</li>
+        <li><strong>Transference:</strong> client projects past feelings onto therapist</li>
+        <li><strong>Countertransference:</strong> therapist's emotional reaction to client</li>
+        <li><strong>Resistance:</strong> client avoids painful material — work with, not against it</li>
+      </ul>
+      <div class="formula">Rogers' 3 Conditions: Empathy + UPR + Congruence = therapeutic change</div>
+    </div>
+
+    <!-- Abnormal Psychology -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--teal)"></div>
+      <div class="card-label c-teal">Abnormal Psychology — Key Disorders</div>
+      <table class="cs-table">
+        <tr><th>Category</th><th>Key Features</th></tr>
+        <tr><td>MDD</td><td>Depressed mood + anhedonia ≥2 wks; Beck's cognitive triad</td></tr>
+        <tr><td>Bipolar I</td><td>Manic episodes (≥7 days) ± depressive episodes</td></tr>
+        <tr><td>GAD</td><td>Excessive worry ≥6 months; 3+ symptoms (restlessness, fatigue, poor concentration, irritability, muscle tension, sleep disturbance)</td></tr>
+        <tr><td>PTSD</td><td>4 clusters: intrusion, avoidance, negative cognition/mood, hyperarousal; after trauma</td></tr>
+        <tr><td>Schizophrenia</td><td>Positive (hallucinations, delusions) + Negative (flat affect, alogia) symptoms ≥6 months</td></tr>
+        <tr><td>OCD</td><td>Obsessions (intrusive thoughts) + Compulsions (rituals to reduce anxiety)</td></tr>
+        <tr><td>Personality Disorders</td><td>Cluster A (odd), B (dramatic), C (anxious); pervasive, inflexible patterns</td></tr>
+      </table>
+    </div>
+
+    <!-- Grief & Special Areas -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--teal)"></div>
+      <div class="card-label c-teal">Grief, Marriage & Addiction</div>
+      <ul class="cs-list">
+        <li><strong>Kübler-Ross 5 stages:</strong> Denial → Anger → Bargaining → Depression → Acceptance (not linear)</li>
+        <li><strong>Complicated grief:</strong> prolonged, intense, impairs functioning; also called Prolonged Grief Disorder (DSM-5-TR)</li>
+        <li><strong>Marriage counselling:</strong> Gottman's 4 Horsemen — Criticism, Contempt, Defensiveness, Stonewalling</li>
+        <li><strong>Gottman antidotes:</strong> Gentle startup · Express appreciation · Take responsibility · Physiological self-soothing</li>
+        <li><strong>TTM (Prochaska):</strong> Precontemplation → Contemplation → Preparation → Action → Maintenance → Relapse</li>
+        <li><strong>Addiction models:</strong> Medical (disease), Moral, Psychological, Biopsychosocial (most accepted)</li>
+        <li><strong>Motivational Interviewing:</strong> OARS — Open questions, Affirmation, Reflective listening, Summary</li>
+      </ul>
+    </div>
+
+    <!-- Psychotherapy Models -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--teal)"></div>
+      <div class="card-label c-teal">Psychotherapy Techniques — Quick Reference</div>
+      <div class="pill-grid">
+        <span class="pill pill-teal">Free association (psychoanalytic)</span>
+        <span class="pill pill-teal">Dream analysis (psychoanalytic)</span>
+        <span class="pill pill-teal">Thought records (CBT)</span>
+        <span class="pill pill-teal">Behavioural activation (CBT)</span>
+        <span class="pill pill-teal">Disputation (REBT)</span>
+        <span class="pill pill-teal">Empty chair (Gestalt)</span>
+        <span class="pill pill-teal">Miracle question (SFBT)</span>
+        <span class="pill pill-teal">Externalising (Narrative)</span>
+        <span class="pill pill-teal">Systematic desensitisation (Behavioural)</span>
+        <span class="pill pill-teal">Flooding / Exposure (Behavioural)</span>
+        <span class="pill pill-teal">EMDR (trauma)</span>
+        <span class="pill pill-teal">Mindfulness (3rd wave CBT)</span>
+        <span class="pill pill-teal">Role play (various)</span>
+        <span class="pill pill-teal">Journalling (various)</span>
+      </div>
+    </div>
+
+    <!-- Assessments -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--teal)"></div>
+      <div class="card-label c-teal">Counselling Assessments</div>
+      <table class="cs-table">
+        <tr><th>Tool</th><th>Use</th></tr>
+        <tr><td>BDI (Beck)</td><td>Depression severity — 21 items, 0–63 score</td></tr>
+        <tr><td>BAI (Beck)</td><td>Anxiety severity</td></tr>
+        <tr><td>PHQ-9</td><td>Depression screening (primary care)</td></tr>
+        <tr><td>GAD-7</td><td>Anxiety screening</td></tr>
+        <tr><td>PCL-5</td><td>PTSD checklist — 20 items</td></tr>
+        <tr><td>MSE</td><td>Mental Status Examination — appearance, behaviour, speech, mood, thought, perception, cognition, insight/judgement</td></tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     3. RESEARCH APTITUDE
+══════════════════════════════════════ -->
+<div class="section" id="sec-research">
+  <div class="section-header">
+    <div class="section-dot" style="background:var(--amber)"></div>
+    <div class="section-name c-amber">Research Aptitude</div>
+    <div class="section-tip">~8 min read</div>
+  </div>
+
+  <div class="grid">
+
+    <!-- Research Methods -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--amber)"></div>
+      <div class="card-label c-amber">Research Methods</div>
+      <table class="cs-table">
+        <tr><th>Method</th><th>Key Feature</th></tr>
+        <tr><td>Experimental</td><td>IV manipulated, DV measured, random assignment → causation</td></tr>
+        <tr><td>Quasi-experimental</td><td>No random assignment; natural groups</td></tr>
+        <tr><td>Correlational</td><td>Relationship between variables; r = −1 to +1; no causation</td></tr>
+        <tr><td>Survey/Self-report</td><td>Questionnaires; social desirability bias risk</td></tr>
+        <tr><td>Case Study</td><td>In-depth single subject; rich data, low generalisability</td></tr>
+        <tr><td>Naturalistic Obs.</td><td>Real-world, non-intrusive; observer effect risk</td></tr>
+        <tr><td>Cross-sectional</td><td>Different ages at one time; quick, cohort effects risk</td></tr>
+        <tr><td>Longitudinal</td><td>Same group over time; attrition risk</td></tr>
+      </table>
+    </div>
+
+    <!-- Experimental Design -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--amber)"></div>
+      <div class="card-label c-amber">Experimental Design & Variables</div>
+      <ul class="cs-list">
+        <li><strong>IV</strong> (Independent) = manipulated by researcher</li>
+        <li><strong>DV</strong> (Dependent) = measured outcome</li>
+        <li><strong>Extraneous variables:</strong> controlled by randomisation, matching, counterbalancing</li>
+        <li><strong>Confounds:</strong> variables that co-vary with IV → threaten internal validity</li>
+        <li><strong>Control group:</strong> no treatment; baseline comparison</li>
+        <li><strong>Single-blind:</strong> participant doesn't know condition</li>
+        <li><strong>Double-blind:</strong> neither participant nor researcher knows — gold standard</li>
+        <li><strong>Within-subjects:</strong> same participants in all conditions (controls individual differences)</li>
+        <li><strong>Between-subjects:</strong> different participants per condition</li>
+      </ul>
+      <div class="formula">Internal validity → causation | External validity → generalisation</div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--amber)"></div>
+      <div class="card-label c-amber">Statistics in Psychology</div>
+      <table class="cs-table">
+        <tr><th>Concept</th><th>Remember</th></tr>
+        <tr><td>Mean, Median, Mode</td><td>Mean = sum/n · Median = middle · Mode = most frequent</td></tr>
+        <tr><td>SD</td><td>Spread around mean; low SD = data clustered</td></tr>
+        <tr><td>Normal distribution</td><td>68% within 1SD, 95% within 2SD, 99.7% within 3SD</td></tr>
+        <tr><td>Correlation (r)</td><td>+1 perfect positive · 0 none · −1 perfect negative</td></tr>
+        <tr><td>p-value</td><td>p &lt; 0.05 = significant; p &lt; 0.01 = highly significant</td></tr>
+        <tr><td>Type I error (α)</td><td>False positive — reject true H₀</td></tr>
+        <tr><td>Type II error (β)</td><td>False negative — fail to reject false H₀</td></tr>
+        <tr><td>t-test</td><td>Compare 2 group means</td></tr>
+        <tr><td>ANOVA</td><td>Compare 3+ group means</td></tr>
+        <tr><td>Chi-square (χ²)</td><td>Categorical data — goodness of fit or independence</td></tr>
+      </table>
+    </div>
+
+    <!-- Chi-square & Sampling -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--amber)"></div>
+      <div class="card-label c-amber">Chi-Square · Sampling · Scales</div>
+      <ul class="cs-list">
+        <li><strong>χ² formula:</strong> Σ (O − E)² / E ; df = (r−1)(c−1) for contingency tables</li>
+        <li><strong>Yates' correction:</strong> apply when df=1 (2×2 table); subtract 0.5 from |O−E|</li>
+        <li><strong>Random sampling:</strong> every member has equal chance → best generalisability</li>
+        <li><strong>Stratified:</strong> proportional sampling from subgroups</li>
+        <li><strong>Purposive:</strong> researcher selects specific participants</li>
+        <li><strong>Snowball:</strong> participants recruit others; used for hard-to-reach groups</li>
+        <li><strong>Nominal scale:</strong> categories only (gender, religion)</li>
+        <li><strong>Ordinal:</strong> rank order, unequal intervals (Likert-type)</li>
+        <li><strong>Interval:</strong> equal intervals, no true zero (temperature, IQ)</li>
+        <li><strong>Ratio:</strong> equal intervals + true zero (height, weight, reaction time)</li>
+      </ul>
+      <div class="formula">χ² (Yates) = Σ (|O−E| − 0.5)² / E</div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     4. ETHICS
+══════════════════════════════════════ -->
+<div class="section" id="sec-ethics">
+  <div class="section-header">
+    <div class="section-dot" style="background:var(--coral)"></div>
+    <div class="section-name c-coral">Ethical Concerns</div>
+    <div class="section-tip">~6 min read</div>
+  </div>
+
+  <div class="grid">
+
+    <!-- APA Principles -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--coral)"></div>
+      <div class="card-label c-coral">APA Ethical Principles (5 General)</div>
+      <table class="cs-table">
+        <tr><th>Principle</th><th>Meaning</th></tr>
+        <tr><td>A — Beneficence</td><td>Do good; promote welfare of clients and society</td></tr>
+        <tr><td>B — Fidelity & Responsibility</td><td>Uphold trust; professional standards; accountability</td></tr>
+        <tr><td>C — Integrity</td><td>Honesty, accuracy, non-deception in all activities</td></tr>
+        <tr><td>D — Justice</td><td>Fair treatment; equal access; non-discrimination</td></tr>
+        <tr><td>E — Respect for Rights</td><td>Autonomy, confidentiality, privacy, self-determination</td></tr>
+      </table>
+      <div class="highlight bg-coral" style="margin-top:8px;border:1px solid var(--coral-border)">
+        <strong class="c-coral">Non-maleficence</strong> (do no harm) is implied within Beneficence (Principle A) — know both terms.
+      </div>
+    </div>
+
+    <!-- Core Ethical Concepts -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--coral)"></div>
+      <div class="card-label c-coral">Core Ethical Concepts</div>
+      <ul class="cs-list">
+        <li><strong>Informed Consent:</strong> client must understand nature, purpose, risks, alternatives, right to withdraw — before treatment begins</li>
+        <li><strong>Confidentiality:</strong> information shared in therapy stays private — foundational to trust</li>
+        <li><strong>Limits of confidentiality:</strong> duty to warn (Tarasoff), child abuse, court order, imminent self-harm</li>
+        <li><strong>Dual relationships:</strong> avoid personal/business/romantic relationships with clients — conflicts of interest</li>
+        <li><strong>Competence:</strong> practice only within areas of training & expertise; seek supervision when needed</li>
+        <li><strong>Mandatory reporting:</strong> child abuse, elder abuse — ethics require disclosure despite confidentiality</li>
+        <li><strong>Termination:</strong> planned, not abandoned; refer when needed</li>
+        <li><strong>Record-keeping:</strong> accurate, secure, access governed by law</li>
+      </ul>
+    </div>
+
+    <!-- RCI Code -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--coral)"></div>
+      <div class="card-label c-coral">RCI Code & Indian Context</div>
+      <ul class="cs-list">
+        <li><strong>RCI Act 1992:</strong> Registration mandatory for clinical/rehabilitation psychologists in India</li>
+        <li><strong>RCI Code of Ethics:</strong> mirrors APA principles, adapted for Indian context</li>
+        <li><strong>Mental Health Care Act 2017:</strong> decriminalises suicide attempt; right to treatment, dignity, confidentiality</li>
+        <li><strong>Advance Directive:</strong> MHCA 2017 allows persons to specify treatment preferences in advance</li>
+        <li><strong>Nominated Representative:</strong> MHCA 2017 — person chosen by patient to make decisions when incapacitated</li>
+        <li><strong>Prohibited treatments (MHCA 2017):</strong> seclusion, chain, electroconvulsive therapy without anaesthesia</li>
+      </ul>
+    </div>
+
+    <!-- Research Ethics -->
+    <div class="card">
+      <div class="card-accent" style="background:var(--coral)"></div>
+      <div class="card-label c-coral">Research Ethics</div>
+      <ul class="cs-list">
+        <li><strong>Belmont Report principles:</strong> Respect for persons · Beneficence · Justice</li>
+        <li><strong>IRB / Ethics Committee:</strong> must approve research involving human participants</li>
+        <li><strong>Deception:</strong> only if no alternative; must debrief fully afterwards</li>
+        <li><strong>Debriefing:</strong> inform participants of true purpose after study; mandatory post-deception</li>
+        <li><strong>Right to withdraw:</strong> participants can leave at any time without penalty</li>
+        <li><strong>Anonymity vs Confidentiality:</strong> anonymity = no identifiers collected; confidentiality = identifiers protected</li>
+        <li><strong>Milgram & Zimbardo:</strong> landmark unethical studies that shaped current IRB requirements</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     5. GENERAL APTITUDE
+══════════════════════════════════════ -->
+<div class="section" id="sec-aptitude">
+  <div class="section-header">
+    <div class="section-dot" style="background:var(--slate)"></div>
+    <div class="section-name c-slate">General Aptitude</div>
+    <div class="section-tip">speed over depth</div>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-accent" style="background:var(--slate)"></div>
+      <div class="card-label c-slate">Analogies — Relationship Types</div>
+      <div class="pill-grid">
+        <span class="pill pill-slate">Object : Function (Pen : Write)</span>
+        <span class="pill pill-slate">Tool : User (Scalpel : Surgeon)</span>
+        <span class="pill pill-slate">Part : Whole (Page : Book)</span>
+        <span class="pill pill-slate">Cause : Effect (Fire : Smoke)</span>
+        <span class="pill pill-slate">Synonym (Apprise : Inform)</span>
+        <span class="pill pill-slate">Antonym (Hot : Cold)</span>
+        <span class="pill pill-slate">Degree (Warm : Scorching)</span>
+        <span class="pill pill-slate">Worker : Workplace (Chef : Kitchen)</span>
+      </div>
+      <div class="formula" style="margin-top:8px">State the relationship in words BEFORE looking at options</div>
+    </div>
+
+    <div class="card">
+      <div class="card-accent" style="background:var(--slate)"></div>
+      <div class="card-label c-slate">Number Series — Attack Strategy</div>
+      <table class="cs-table">
+        <tr><th>Pattern</th><th>Example</th></tr>
+        <tr><td>Arithmetic (+fixed)</td><td>3, 7, 11, 15 → +4 each</td></tr>
+        <tr><td>Geometric (×fixed)</td><td>2, 6, 18, 54 → ×3 each</td></tr>
+        <tr><td>Squares/Cubes</td><td>1, 4, 9, 16, 25 or 1, 8, 27</td></tr>
+        <tr><td>Difference series</td><td>Differences form their own pattern</td></tr>
+        <tr><td>Fibonacci</td><td>1,1,2,3,5,8,13 → each = sum of prev 2</td></tr>
+        <tr><td>Alternating</td><td>Two interleaved sequences</td></tr>
+      </table>
+      <div class="formula">Tip: Always compute the difference series first</div>
+    </div>
+
+    <div class="card">
+      <div class="card-accent" style="background:var(--slate)"></div>
+      <div class="card-label c-slate">Coding-Decoding · Directions · Rankings</div>
+      <ul class="cs-list">
+        <li><strong>Letter shift:</strong> find shift value from given example, apply uniformly (A=1…Z=26)</li>
+        <li><strong>Reverse alphabet:</strong> A=26, B=25…Z=1</li>
+        <li><strong>Directions:</strong> always draw · N↑ S↓ E→ W←</li>
+        <li><strong>Left/right turns:</strong> facing N + turn right = face E</li>
+        <li><strong>Ranking formula:</strong> Total = Rank from top + Rank from bottom − 1</li>
+        <li><strong>Blood relations:</strong> draw family tree; don't assume gender from name</li>
+      </ul>
+      <div class="formula">Ranking: Total = Pos(top) + Pos(bottom) − 1</div>
+    </div>
+
+    <div class="card">
+      <div class="card-accent" style="background:var(--slate)"></div>
+      <div class="card-label c-slate">Syllogism · Data Interpretation</div>
+      <ul class="cs-list">
+        <li><strong>All A are B + All B are C → All A are C</strong> (transitive)</li>
+        <li><strong>Some A are B + All B are C → Some A are C</strong></li>
+        <li><strong>No A are B + All C are B → No C are A</strong></li>
+        <li><strong>% increase:</strong> (New − Old) / Old × 100</li>
+        <li><strong>Ratio to %:</strong> 3:7 → 3/10 = 30%</li>
+        <li><strong>Weighted average:</strong> (n₁×x₁ + n₂×x₂) / (n₁+n₂)</li>
+        <li><strong>Strategy:</strong> read the question before the graph/table</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     6. GENERAL KNOWLEDGE
+══════════════════════════════════════ -->
+<div class="section" id="sec-gk">
+  <div class="section-header">
+    <div class="section-dot" style="background:var(--forest)"></div>
+    <div class="section-name c-forest">General Knowledge</div>
+    <div class="section-tip">psych-specific only</div>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-accent" style="background:var(--forest)"></div>
+      <div class="card-label c-forest">Institutions</div>
+      <table class="cs-table">
+        <tr><th>Institution</th><th>Key Fact</th></tr>
+        <tr><td>APA</td><td>American Psychological Association · publishes DSM · based in USA</td></tr>
+        <tr><td>WHO</td><td>World Health Organization · publishes ICD · global</td></tr>
+        <tr><td>RCI</td><td>Rehabilitation Council of India · regulates clinical psychologists in India · 1992</td></tr>
+        <tr><td>NIMHANS</td><td>National Inst. of Mental Health & Neuro Sciences · Bengaluru · autonomous under MoHFW</td></tr>
+        <tr><td>ICMR</td><td>Indian Council of Medical Research · governs research ethics in India</td></tr>
+        <tr><td>BPS</td><td>British Psychological Society · UK regulatory body</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-accent" style="background:var(--forest)"></div>
+      <div class="card-label c-forest">Classification Systems</div>
+      <table class="cs-table">
+        <tr><th>System</th><th>Publisher · Current Version · Note</th></tr>
+        <tr><td>DSM-5-TR</td><td>APA · 2022 text revision · USA-focused · categorical</td></tr>
+        <tr><td>ICD-11</td><td>WHO · in effect 2022 · international</td></tr>
+        <tr><td>DSM-III (1980)</td><td>Introduced multiaxial system; atheoretical approach</td></tr>
+        <tr><td>DSM-5 (2013)</td><td>Removed multiaxial; added spectrums (ASD); dimensional shift</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-accent" style="background:var(--forest)"></div>
+      <div class="card-label c-forest">Landmark Studies</div>
+      <table class="cs-table">
+        <tr><th>Study</th><th>Finding</th></tr>
+        <tr><td>Milgram (1961)</td><td>65% obeyed to max shock; obedience to authority</td></tr>
+        <tr><td>Stanford Prison (Zimbardo, 1971)</td><td>Roles shape behaviour; stopped early; led to IRB reforms</td></tr>
+        <tr><td>Little Albert (Watson, 1920)</td><td>Fear classically conditioned in infant</td></tr>
+        <tr><td>Harlow's Monkeys (1958)</td><td>Contact comfort > food in attachment</td></tr>
+        <tr><td>Bobo Doll (Bandura, 1961)</td><td>Children imitate aggression → Social Learning Theory</td></tr>
+        <tr><td>Bystander Effect (Darley & Latané, 1968)</td><td>More bystanders → less helping; diffusion of responsibility</td></tr>
+        <tr><td>Strange Situation (Ainsworth, 1970)</td><td>4 attachment styles: Secure, Avoidant, Ambivalent, Disorganized</td></tr>
+        <tr><td>Robbers Cave (Sherif, 1954)</td><td>Intergroup conflict → superordinate goals resolve it</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-accent" style="background:var(--forest)"></div>
+      <div class="card-label c-forest">Famous Psychologists — 1-line IDs</div>
+      <table class="cs-table">
+        <tr><td>Wundt</td><td>First psych lab, Leipzig 1879 · Father of Experimental Psy</td></tr>
+        <tr><td>William James</td><td>Functionalism · Father of American Psychology · stream of consciousness</td></tr>
+        <tr><td>Freud</td><td>Psychoanalysis · unconscious · id/ego/superego</td></tr>
+        <tr><td>Jung</td><td>Collective unconscious · archetypes · introversion/extraversion</td></tr>
+        <tr><td>Adler</td><td>Inferiority complex · birth order · individual psychology</td></tr>
+        <tr><td>Skinner</td><td>Operant conditioning · reinforcement schedules · radical behaviourism</td></tr>
+        <tr><td>Maslow</td><td>Hierarchy of needs · self-actualisation · humanistic</td></tr>
+        <tr><td>Rogers</td><td>Person-centred · UPR · congruence · empathy</td></tr>
+        <tr><td>Beck</td><td>CBT · cognitive triad · automatic thoughts</td></tr>
+        <tr><td>Ellis</td><td>REBT · ABC model · irrational beliefs</td></tr>
+        <tr><td>Erikson</td><td>8 psychosocial stages · identity crisis</td></tr>
+        <tr><td>Piaget</td><td>4 cognitive stages · constructivism</td></tr>
+        <tr><td>Vygotsky</td><td>ZPD · scaffolding · social learning</td></tr>
+        <tr><td>Sen Gupta</td><td>First Indian psych lab · Calcutta 1916</td></tr>
+      </table>
+    </div>
+
+    <!-- Fast facts -->
+    <div class="card" style="grid-column: 1 / -1">
+      <div class="card-accent" style="background:var(--forest)"></div>
+      <div class="card-label c-forest">Must-Know Fast Facts</div>
+      <div class="pill-grid">
+        <span class="pill pill-forest">First psych lab: Wundt · Leipzig · 1879</span>
+        <span class="pill pill-forest">First Indian psych lab: Calcutta · 1916</span>
+        <span class="pill pill-dark">DSM = APA | ICD = WHO</span>
+        <span class="pill pill-dark">Current: DSM-5-TR · ICD-11</span>
+        <span class="pill pill-forest">Milgram → 65% obedience</span>
+        <span class="pill pill-forest">Ainsworth → 4 attachment styles</span>
+        <span class="pill pill-forest">Harlow → contact comfort > food</span>
+        <span class="pill pill-forest">Bandura → social learning theory</span>
+        <span class="pill pill-dark">NIMHANS → Bengaluru</span>
+        <span class="pill pill-dark">RCI Act → 1992</span>
+        <span class="pill pill-dark">Mental Health Act → 2017 (decrim suicide)</span>
+        <span class="pill pill-forest">Rogers → empathy + UPR + congruence</span>
+        <span class="pill pill-forest">Beck → cognitive triad (self · world · future)</span>
+        <span class="pill pill-forest">Kübler-Ross → 5 grief stages</span>
+        <span class="pill pill-forest">TTM → 6 stages (Prochaska)</span>
+        <span class="pill pill-dark">Erikson → 8 psychosocial stages</span>
+        <span class="pill pill-dark">Piaget → 4 cognitive stages</span>
+        <span class="pill pill-dark">GAS (Selye) → Alarm · Resistance · Exhaustion</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<!-- ── TIMER ── -->
+<div class="timer-bar">
+  <div>
+    <div class="timer-label">Time left</div>
+    <div class="timer-val" id="timerDisplay">60:00</div>
+  </div>
+  <button class="timer-btn" onclick="toggleTimer()">Start</button>
+</div>
+
+<script>
+const subjects = ['basic','counsel','research','ethics','aptitude','gk'];
+const visited = new Set();
+
+function show(id, tabEl) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  tabEl.classList.add('active');
+  visited.add(id);
+  subjects.forEach(s => {
+    const dot = document.getElementById('pd-' + s);
+    if (dot) dot.classList.toggle('done', visited.has(s));
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Mark initial as visited
+visited.add('basic');
+document.getElementById('pd-basic').classList.add('done');
+
+// Timer
+let totalSecs = 60 * 60;
+let running = false;
+let interval = null;
+
+function toggleTimer() {
+  const btn = document.querySelector('.timer-btn');
+  if (!running) {
+    running = true;
+    btn.textContent = 'Pause';
+    interval = setInterval(() => {
+      if (totalSecs <= 0) {
+        clearInterval(interval);
+        document.getElementById('timerDisplay').textContent = '00:00';
+        document.getElementById('timerDisplay').style.color = '#f78166';
+        btn.textContent = 'Done';
+        return;
+      }
+      totalSecs--;
+      const m = Math.floor(totalSecs / 60);
+      const s = totalSecs % 60;
+      document.getElementById('timerDisplay').textContent =
+        String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+      if (totalSecs <= 600) document.getElementById('timerDisplay').style.color = '#e3b341';
+      if (totalSecs <= 300) document.getElementById('timerDisplay').style.color = '#f78166';
+    }, 1000);
+  } else {
+    running = false;
+    btn.textContent = 'Resume';
+    clearInterval(interval);
+  }
+}
+</script>
+</body>
+</html>
